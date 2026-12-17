@@ -1,38 +1,56 @@
-Explore South India – Travel Discovery Website
+South India Destinations REST API
 
-Project Overview:
-Explore South India is a responsive travel discovery website showcasing selected tourist destinations across South India. It currently features six destinations: Ballari, Bengaluru, Hyderabad, Tirupati, Hampi, and Mysuru.
+About the Project
 
-The website helps visitors discover popular attractions through destination images and Google Maps links.
+This project is a REST API built using Node.js and Express.js to manage South India destinations.
 
-Destinations Covered:
-- Ballari – Karnataka
-- Bengaluru – Karnataka
-- Hyderabad – Telangana
-- Tirupati – Andhra Pradesh
-- Hampi – Karnataka
-- Mysuru – Karnataka
+Technologies Used
 
-Features:
-- Responsive design for desktop and mobile devices.
-- Attractive destination images.
-- Popular tourist attractions for each destination.
-- Individual Google Maps links for attractions.
-- Simple and user-friendly interface.
+- Node.js
+- Express.js
+- JavaScript
 
-Technologies Used:
-- HTML5
-- CSS3
+Features
 
-How to Run the Project:
-1. Download or clone this GitHub repository.
-2. Open the project folder in Visual Studio Code.
-3. Open "index.html" in a web browser.
-4. Alternatively, use the Live Server extension in VS Code.
+- GET: Retrieve all destinations or a destination by ID.
+- POST: Add a new destination.
+- PUT: Update an existing destination.
+- DELETE: Delete a destination.
+- Returns appropriate HTTP status codes.
+- Uses JSON for requests and responses.
 
-Project Structure:
-- "index.html" – Contains the website structure and content.
-- "style.css" – Contains styling and responsive design.
+How to Run the Project
 
-Project Decisions:
-The project focuses on six selected destinations across South India. HTML and CSS were used to create a simple, attractive, and responsive travel website.
+1. Open the backend folder in VS Code.
+
+2. Install dependencies:
+   
+   "npm install"
+
+3. Start the server:
+   
+   "node server.js"
+
+4. Open the API using:
+   
+   "http://localhost:3000/api/destinations"
+
+API Endpoints
+
+Method| Endpoint| Purpose
+GET| "/api/destinations"| Get all destinations
+GET| "/api/destinations/:id"| Get one destination
+POST| "/api/destinations"| Add a destination
+PUT| "/api/destinations/:id"| Update a destination
+DELETE| "/api/destinations/:id"| Delete a destination
+
+HTTP Status Codes
+
+- 200 – Success
+- 201 – Created
+- 400 – Bad Request
+- 404 – Destination Not Found
+
+Testing
+
+All API operations were tested using Postman.
