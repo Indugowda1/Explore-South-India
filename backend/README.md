@@ -1,56 +1,85 @@
-South India Destinations REST API
+Explore South India – Database CRUD Application
 
-About the Project
+About the Project:
 
-This project is a REST API built using Node.js and Express.js to manage South India destinations.
+Explore South India is a full-stack web application that allows users to explore South Indian destinations. It includes an admin dashboard to manage destinations using Create, Read, Update and Delete (CRUD) operations.
 
-Technologies Used
+The application uses Node.js, Express.js and SQLite to store and manage destination information.
 
+Technologies Used:
+- HTML
+- CSS
+- JavaScript
 - Node.js
 - Express.js
-- JavaScript
+- SQLite
+- Better-SQLite3
+- Multer
+- Express Session
 
 Features
 
-- GET: Retrieve all destinations or a destination by ID.
-- POST: Add a new destination.
-- PUT: Update an existing destination.
-- DELETE: Delete a destination.
-- Returns appropriate HTTP status codes.
-- Uses JSON for requests and responses.
+Public Website:
+- Displays South Indian destinations.
+- Shows destination images and descriptions.
+- Provides Google Maps links.
+- Displays attraction details.
+
+Admin Dashboard:
+- Admin login and logout.
+- Add new destinations.
+- Edit existing destinations.
+- Delete destinations.
+- Upload destination images.
+- Add attraction names and links.
+- Validate destination information.
+
+Database:
+- Stores destination details in SQLite.
+- Automatically creates the database and table.
+- Keeps data saved after the server restarts.
 
 How to Run the Project
+1. Install Node.js.
+2. Clone or download this repository.
+3. Open the project folder in VS Code.
+4. Open the terminal and navigate to the backend folder.
 
-1. Open the backend folder in VS Code.
+Install dependencies:
+npm install
 
-2. Install dependencies:
-   
-   "npm install"
+Create a ".env" file in the backend folder and configure the required admin credentials and session secret. Do not upload this file to GitHub.
 
-3. Start the server:
-   
-   "node server.js"
+Start the server::
+node server.js
 
-4. Open the API using:
-   
-   "http://localhost:3000/api/destinations"
+Open the public website:
+"http://localhost:3000"
 
-API Endpoints
+Open the admin login:
+"http://localhost:3000/south-india-control"
 
-Method| Endpoint| Purpose
-GET| "/api/destinations"| Get all destinations
-GET| "/api/destinations/:id"| Get one destination
-POST| "/api/destinations"| Add a destination
-PUT| "/api/destinations/:id"| Update a destination
-DELETE| "/api/destinations/:id"| Delete a destination
+API Endpoints:
 
-HTTP Status Codes
+Method           Endpoint                        Purpose
+GET              /api/destinations               Get all destinations
+GET              /api/destinations/:id           Get a destination by ID
+POST             /api/destinations               Add a destination
+PUT              /api/destinations/:id           Update a destination
+DELETE           /api/destinations/:id           Delete a destination
 
-- 200 – Success
-- 201 – Created
-- 400 – Bad Request
-- 404 – Destination Not Found
+Admin authentication is required for destination management operations.
 
-Testing
+HTTP Status Codes:
+- 200 – Successful request
+- 201 – Resource created
+- 400 – Invalid request
+- 401 – Unauthorized
+- 404 – Destination not found
+- 500 – Server error
 
-All API operations were tested using Postman.
+Testing:
+The API and CRUD operations were tested locally using the browser and API testing tools.
+
+Project Purpose:
+This project was developed as part of a Full Stack Development Internship to demonstrate frontend development, backend API development, database integration and CRUD operations.
