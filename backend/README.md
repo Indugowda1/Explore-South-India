@@ -17,7 +17,7 @@ Technologies Used:
 - Multer
 - Express Session
 
-Features
+Features:
 
 Public Website:
 - Displays South Indian destinations.
@@ -39,13 +39,13 @@ Database:
 - Automatically creates the database and table.
 - Keeps data saved after the server restarts.
 
-How to Run the Project
+How to Run the Project:
 1. Install Node.js.
 2. Clone or download this repository.
 3. Open the project folder in VS Code.
 4. Open the terminal and navigate to the backend folder.
 
-Install dependencies:
+Install dependencies::
 npm install
 
 Create a ".env" file in the backend folder and configure the required admin credentials and session secret. Do not upload this file to GitHub.
@@ -53,20 +53,20 @@ Create a ".env" file in the backend folder and configure the required admin cred
 Start the server::
 node server.js
 
-Open the public website:
+Open the public website::
 "http://localhost:3000"
 
-Open the admin login:
+Open the admin login::
 "http://localhost:3000/south-india-control"
 
 API Endpoints:
 
-Method           Endpoint                        Purpose
-GET              /api/destinations               Get all destinations
-GET              /api/destinations/:id           Get a destination by ID
-POST             /api/destinations               Add a destination
-PUT              /api/destinations/:id           Update a destination
-DELETE           /api/destinations/:id           Delete a destination
+Method| Endpoint| Purpose
+GET| /api/destinations| Get all destinations
+GET| /api/destinations/:id| Get a destination by ID
+POST| /api/destinations| Add a destination
+PUT| /api/destinations/:id| Update a destination
+DELETE| /api/destinations/:id| Delete a destination
 
 Admin authentication is required for destination management operations.
 
