@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Explore South India</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #172b45;
+        }
+
+        header {
+            background: #172b45;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            background: #fafafa;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        small {
+            display: block;
+            color: #666;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading {
+            margin-top: 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .attraction-box {
+            background: #faf9f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 6px;
+            background: #172b45;
+            color: white;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        button:hover {
+            background: #b18a45;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .delete {
+            background: #a83232;
+        }
+
+        .cancel {
+            background: #777;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f0ede6;
+        }
+
+        #message {
+            font-weight: bold;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        .destination-image {
+            width: 85px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .map-link {
+            color: #1765a0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .map-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            table {
+                min-width: 850px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Explore South India</h2>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<main>
+
+    <section class="panel">
+        <h2>Admin Dashboard</h2>
+        <p>Manage your website destinations here.</p>
+        <p id="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+        <h2 id="formTitle">Add New Destination</h2>
+
+        <form id="destinationForm" enctype="multipart/form-data">
+
+            <h3 class="section-heading">Destination Details</h3>
+
+            <label for="name">Destination Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter destination name"
+                minlength="2"
+                maxlength="60"
+                required
+            >
+
+            <label for="state">State</label>
+            <input
+                type="text"
+                id="state"
+                placeholder="Enter state"
+                minlength="2"
+                maxlength="60"
+                required
+            >
+
+            <label for="description">Destination Description</label>
+            <textarea
+                id="description"
+                placeholder="Write a short description about this destination"
+                minlength="10"
+                maxlength="500"
+                required
+            ></textarea>
+            <small>Enter 10 to 500 characters.</small>
+
+            <label for="mapLink">Main Google Maps Link</label>
+            <input
+                type="url"
+                id="mapLink"
+                placeholder="Paste destination Google Maps link"
+                required
+            >
+
+            <label for="image">Destination Image</label>
+            <input
+                type="file"
+                id="image"
+                accept="image/jpeg,image/png,image/webp"
+            >
+
+            <small>
+                JPG, PNG or WEBP only. Maximum size: 5 MB.
+                Image is required when adding a new destination.
+                When editing, leave it empty to keep the existing image.
+            </small>
+
+            <h3 class="section-heading">Attraction Details</h3>
+            <p>Add up to three attractions with their individual map links.</p>
+
+            <div class="attraction-box">
+                <h4>Attraction 1</h4>
+
+                <label for="attraction1Name">Attraction Name</label>
+                <input
+                    type="text"
+                    id="attraction1Name"
+                    placeholder="Example: Famous Temple"
+                    maxlength="100"
+                >
+
+                <label for="attraction1Link">Attraction Google Maps Link</label>
+                <input
+                    type="url"
+                    id="attraction1Link"
+                    placeholder="Paste attraction map link"
+                >
+            </div>
+
+            <div class="attraction-box">
+                <h4>Attraction 2</h4>
+
+                <label for="attraction2Name">Attraction Name</label>
+                <input
+                    type="text"
+                    id="attraction2Name"
+                    placeholder="Enter attraction name"
+                    maxlength="100"
+                >
+
+                <label for="attraction2Link">Attraction Google Maps Link</label>
+                <input
+                    type="url"
+                    id="attraction2Link"
+                    placeholder="Paste attraction map link"
+                >
+            </div>
+
+            <div class="attraction-box">
+                <h4>Attraction 3</h4>
+
+                <label for="attraction3Name">Attraction Name</label>
+                <input
+                    type="text"
+                    id="attraction3Name"
+                    placeholder="Enter attraction name"
+                    maxlength="100"
+                >
+
+                <label for="attraction3Link">Attraction Google Maps Link</label>
+                <input
+                    type="url"
+                    id="attraction3Link"
+                    placeholder="Paste attraction map link"
+                >
+            </div>
+
+            <button type="submit" id="submitButton">
+                Add Destination
+            </button>
+
+            <button
+                type="button"
+                class="cancel"
+                id="cancelButton"
+                style="display:none"
+                onclick="resetForm()"
+            >
+                Cancel
+            </button>
+
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Manage Destinations</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>State</th>
+                        <th>Description</th>
+                        <th>Google Maps</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="destinationList"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const form = document.getElementById("destinationForm");
+    const message = document.getElementById("message");
+    const destinationList = document.getElementById("destinationList");
+
+    let editingId = null;
+
+    function getValue(id) {
+        return document.getElementById(id).value.trim();
+    }
+
+    function setValue(id, value) {
+        document.getElementById(id).value = value || "";
+    }
+
+    async function checkAdmin() {
+        try {
+            const response = await fetch("/api/admin/status", {
+                credentials: "include"
+            });
+
+            const data = await response.json();
+
+            if (!data.isAdmin) {
+                window.location.href = "/south-india-control";
+                return;
+            }
+
+            loadDestinations();
+
+        } catch (error) {
+            message.textContent = "Cannot connect to server.";
+        }
+    }
+
+    async function loadDestinations() {
+        try {
+            const response = await fetch("/api/destinations", {
+                credentials: "include"
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to load destinations");
+            }
+
+            const destinations = await response.json();
+
+            destinationList.innerHTML = "";
+
+            destinations.forEach(place => {
+                const row = document.createElement("tr");
+
+                const idCell = document.createElement("td");
+                idCell.textContent = place.id;
+
+                const imageCell = document.createElement("td");
+
+                if (place.image) {
+                    const img = document.createElement("img");
+                    img.src = place.image;
+                    img.alt = place.name;
+                    img.className = "destination-image";
+                    imageCell.appendChild(img);
+                } else {
+                    imageCell.textContent = "No image";
+                }
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = place.name;
+
+                const stateCell = document.createElement("td");
+                stateCell.textContent = place.state;
+
+                const descriptionCell = document.createElement("td");
+                descriptionCell.textContent =
+                    place.description || "Not added";
+
+                const mapCell = document.createElement("td");
+
+                if (place.map_link) {
+                    const link = document.createElement("a");
+                    link.href = place.map_link;
+                    link.textContent = "View Map";
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.className = "map-link";
+                    mapCell.appendChild(link);
+                } else {
+                    mapCell.textContent = "Not added";
+                }
+
+                const actionCell = document.createElement("td");
+
+                const editButton = document.createElement("button");
+                editButton.textContent = "Edit";
+
+                editButton.addEventListener("click", () => {
+                    editDestination(place);
+                });
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete";
+
+                deleteButton.addEventListener("click", () => {
+                    deleteDestination(place.id);
+                });
+
+                actionCell.append(editButton, deleteButton);
+
+                row.append(
+                    idCell,
+                    imageCell,
+                    nameCell,
+                    stateCell,
+                    descriptionCell,
+                    mapCell,
+                    actionCell
+                );
+
+                destinationList.appendChild(row);
+            });
+
+        } catch (error) {
+            message.textContent = "Unable to load destinations.";
+        }
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const name = getValue("name");
+        const state = getValue("state");
+        const description = getValue("description");
+        const mapLink = getValue("mapLink");
+        const imageFile = document.getElementById("image").files[0];
+
+        if (
+            name.length < 2 ||
+            state.length < 2 ||
+            description.length < 10 ||
+            !mapLink
+        ) {
+            message.textContent = "Please enter all valid destination details.";
+            return;
+        }
+
+        if (!editingId && !imageFile) {
+            message.textContent = "Please upload a destination image.";
+            return;
+        }
+
+        const attractions = [];
+
+        for (let i = 1; i <= 3; i++) {
+            const attractionName = getValue(`attraction${i}Name`);
+            const attractionLink = getValue(`attraction${i}Link`);
+
+            if (Boolean(attractionName) !== Boolean(attractionLink)) {
+                message.textContent =
+                    `Please enter both the name and map link for Attraction ${i}.`;
+                return;
+            }
+
+            attractions.push({
+                name: attractionName,
+                link: attractionLink
+            });
+        }
+
+        const formData = new FormData();
+
+        formData.append("name", name);
+        formData.append("state", state);
+        formData.append("description", description);
+        formData.append("map_link", mapLink);
+
+        attractions.forEach((attraction, index) => {
+            const number = index + 1;
+
+            formData.append(
+                `attraction${number}_name`,
+                attraction.name
+            );
+
+            formData.append(
+                `attraction${number}_link`,
+                attraction.link
+            );
+        });
+
+        if (imageFile) {
+            formData.append("image", imageFile);
+        }
+
+        const wasEditing = editingId !== null;
+
+        const url = wasEditing
+            ? `/api/destinations/${editingId}`
+            : "/api/destinations";
+
+        const method = wasEditing ? "PUT" : "POST";
+
+        const submitButton = document.getElementById("submitButton");
+        submitButton.disabled = true;
+        submitButton.textContent = "Please wait...";
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                credentials: "include",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                message.textContent = data.message || "Something went wrong.";
+                return;
+            }
+
+            message.textContent = data.message;
+
+            resetForm();
+            await loadDestinations();
+
+        } catch (error) {
+            message.textContent = "Something went wrong. Please try again.";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = editingId
+                ? "Update Destination"
+                : "Add Destination";
+        }
+    });
+
+    function editDestination(place) {
+        editingId = place.id;
+
+        setValue("name", place.name);
+        setValue("state", place.state);
+        setValue("description", place.description);
+        setValue("mapLink", place.map_link);
+
+        for (let i = 1; i <= 3; i++) {
+            setValue(
+                `attraction${i}Name`,
+                place[`attraction${i}_name`]
+            );
+
+            setValue(
+                `attraction${i}Link`,
+                place[`attraction${i}_link`]
+            );
+        }
+
+        document.getElementById("formTitle").textContent =
+            "Edit Destination";
+
+        document.getElementById("submitButton").textContent =
+            "Update Destination";
+
+        document.getElementById("cancelButton").style.display =
+            "inline-block";
+
+        document.getElementById("image").value = "";
+
+        message.textContent = "Editing " + place.name;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    async function deleteDestination(id) {
+        if (!confirm("Are you sure you want to delete this destination?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/destinations/${id}`, {
+                method: "DELETE",
+                credentials: "include"
+            });
+
+            const data = await response.json();
+            message.textContent = data.message;
+
+            if (response.ok) {
+                await loadDestinations();
+                resetForm();
+            }
+
+        } catch (error) {
+            message.textContent = "Unable to delete destination.";
+        }
+    }
+
+    function resetForm() {
+        form.reset();
+        editingId = null;
+
+        document.getElementById("formTitle").textContent =
+            "Add New Destination";
+
+        document.getElementById("submitButton").textContent =
+            "Add Destination";
+
+        document.getElementById("cancelButton").style.display =
+            "none";
+    }
+
+    async function logout() {
+        await fetch("/api/admin/logout", {
+            method: "POST",
+            credentials: "include"
+        });
+
+        window.location.href = "/south-india-control";
+    }
+
+    checkAdmin();
+</script>
+
+</body>
+</html>
